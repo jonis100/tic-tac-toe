@@ -241,6 +241,68 @@ npm run build
 # Creates compiled JavaScript in dist/ directory
 ```
 
+## ✅ Testing & Code Coverage
+
+This project includes comprehensive unit tests for the game logic with excellent code coverage.
+
+### Running Tests
+
+```bash
+# Run tests once
+npm test
+
+# Run tests in watch mode (auto-rerun on file changes)
+npm run test:watch
+
+# Generate coverage report
+npm run test:coverage
+```
+
+### Test Coverage
+
+**Current Coverage Metrics:**
+```
+Statements   : 100% ( 52/52 )
+Branches     : 98.33% ( 59/60 )
+Functions    : 100% ( 8/8 )
+Lines        : 100% ( 52/52 )
+```
+
+**Test Suite:**
+- **42 comprehensive tests** covering all game logic
+- ✅ Initialization (game state setup)
+- ✅ Player Management (joining, leaving, assignment)
+- ✅ Move Validation (valid/invalid moves, turn order, board bounds)
+- ✅ Win Detection (rows, columns, diagonals)
+- ✅ Draw Detection (full board scenarios)
+- ✅ State Management (cloning, mutations)
+- ✅ Reset Functionality (game reset)
+- ✅ Edge Cases (rapid moves, multiple resets)
+
+### Test Examples
+
+```typescript
+// Test: Player assignment
+game.addPlayer('player1'); // Returns 'X'
+game.addPlayer('player2'); // Returns 'O'
+
+// Test: Move validation
+game.makeMove(0, 0, 'player1'); // Success
+game.makeMove(0, 0, 'player2'); // Error: Cell already occupied
+
+// Test: Win detection
+// ... place X in a row ...
+game.makeMove(0, 2, 'player1'); // Returns: { success: true, winner: 'X' }
+```
+
+### Configuration
+
+Testing uses Jest with TypeScript support:
+- **Framework**: Jest
+- **TypeScript Compiler**: ts-jest
+- **Test Files**: `src/**/*.test.ts`
+- **Coverage Reports**: Generated in `coverage/` directory
+
 ## 🎮 Game Flow
 
 ### Scenario 1: Both Clients on Different Servers (Cross-Server)
