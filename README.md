@@ -2,6 +2,12 @@
 
 A real-time, multiplayer Tic-Tac-Toe game built with TypeScript, WebSockets, and Redis Pub/Sub for seamless synchronization across two independent backend servers.
 
+
+## 🎥 Demo
+
+[Screencast from 2025-12-01 12-34-48.webm](https://github.com/user-attachments/assets/3a2cb0d2-fb0a-46af-8a11-1bc79e26f41a)
+
+
 ## 🏗️ Architecture Overview
 
 ```
